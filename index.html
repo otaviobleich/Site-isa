@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Iza Teixeira</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Poppins', sans-serif; color:#4A3B36; background:#FFFFFF; }
+  .signature { font-family:'Great Vibes', cursive; color:#B8860B; }
+
+  #splash {
+    position:fixed; inset:0; background:#FBEAE3;
+    display:flex; align-items:center; justify-content:center;
+    z-index:999; transition:opacity 0.5s ease;
+  }
+
+  header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 40px; border-bottom:1px solid #F0D9CF;
+    position:sticky; top:0; background:#FFFFFF; z-index:10;
+  }
+  header .logo { font-size:32px; }
+  nav a {
+    margin-left:24px; text-decoration:none; color:#8A6E64;
+    font-size:14px; font-weight:500;
+  }
+  nav a:hover { color:#E8967A; }
+
+  .carousel { position:relative; height:420px; overflow:hidden; background:#FBEAE3; }
+  .carousel-track { display:flex; height:100%; transition:transform 0.6s ease; }
+  .slide {
+    position:relative; min-width:100%; height:100%; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .slide-bg {
+    position:absolute; inset:0; background-size:cover; background-position:center;
+    filter:blur(24px) brightness(0.75); transform:scale(1.15);
+  }
+  .slide-img {
+    position:relative; z-index:1; max-width:100%; max-height:100%; object-fit:contain;
+  }
+  .slide-label {
+    position:absolute; bottom:24px; left:50%; transform:translateX(-50%); z-index:2;
+    background:rgba(255,255,255,0.88); color:#4A3B36; font-size:14px;
+    padding:8px 20px; border-radius:24px; font-weight:500;
+  }
+  .carousel-btn {
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:#fff; border:1px solid #F0D9CF; width:40px; height:40px;
+    border-radius:50%; cursor:pointer; font-size:16px; color:#B8860B;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .carousel-btn:hover { background:#FBEAE3; }
+  .carousel-btn.prev { left:20px; }
+  .carousel-btn.next { right:20px; }
+  .carousel-dots { position:absolute; bottom:16px; left:0; right:0; display:flex; justify-content:center; gap:8px; }
+  .carousel-dots span { width:9px; height:9px; border-radius:50%; background:rgba(184,134,11,0.3); cursor:pointer; }
+  .carousel-dots span.active { background:#B8860B; }
+
+  .hero { background:#FFF8F5; text-align:center; padding:60px 24px; }
+  .hero .signature { font-size:38px; display:block; margin-bottom:6px; }
+  .hero h1 { font-size:30px; font-weight:600; margin-bottom:14px; }
+  .hero p { color:#8A6E64; max-width:480px; margin:0 auto 26px; font-size:16px; }
+  .btn {
+    background:#E8967A; color:#fff; border:none; padding:14px 32px;
+    border-radius:30px; font-size:15px; font-weight:500; cursor:pointer; transition:0.2s;
+  }
+  .btn:hover { background:#D8825F; }
+  .btn-outline { background:#fff; border:1px solid #E8967A; color:#E8967A; }
+  .btn-outline:hover { background:#FBEAE3; }
+  .btn:disabled { opacity:0.5; cursor:not-allowed; }
+
+  section { padding:60px 40px; max-width:1100px; margin:0 auto; }
+  section h2 { font-size:26px; font-weight:600; margin-bottom:6px; }
+  section .subtitle { color:#8A6E64; margin-bottom:32px; font-size:15px; }
+
+  .about-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:28px; align-items:center; max-width:900px; margin:0 auto; }
+  .about-grid img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:16px; background:#F5D3C4; }
+
+  .mosaic-grid { display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 160px); gap:10px; }
+  .tile {
+    border-radius:16px; background-size:cover; background-position:center; background-color:#F5D3C4;
+    position:relative; overflow:hidden; cursor:pointer; transition:transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .tile:hover { transform:scale(1.03); box-shadow:0 10px 24px rgba(184,134,11,0.18); z-index:2; }
+  .tile-big { grid-column:span 2; grid-row:span 2; }
+  .tile-tall { grid-row:span 2; }
+  .tile-label {
+    position:absolute; bottom:0; left:0; right:0;
+    background:linear-gradient(transparent, rgba(0,0,0,0.4));
+    padding:10px 14px; color:#fff; font-size:13px; font-weight:500;
+  }
+
+  .services-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; }
+  .service-card { border:1px solid #F0D9CF; border-radius:16px; padding:20px; background:#FFF8F5; }
+  .service-icon {
+    width:44px; height:44px; background:#FBEAE3; border-radius:12px;
+    display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px;
+  }
+  .service-card h4 { font-size:15px; font-weight:600; margin-bottom:4px; }
+  .service-card .duration { font-size:12px; color:#8A6E64; margin-bottom:10px; }
+  .service-footer { display:flex; align-items:center; justify-content:space-between; }
+  .service-price { color:#B8860B; font-weight:600; font-size:14px; }
+  .btn-agendar {
+    background:#E8967A; color:#fff; border:none; cursor:pointer;
+    padding:8px 16px; border-radius:20px; font-size:12px; font-weight:500;
+  }
+  .btn-agendar:hover { background:#D8825F; }
+
+  .diff-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:18px; max-width:1000px; margin:0 auto 48px; }
+  .diff-card { text-align:center; padding:8px 12px; }
+  .diff-icon {
+    width:52px; height:52px; background:#FBEAE3; border-radius:14px; margin:0 auto 14px;
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+  }
+  .diff-card h4 { font-size:15px; font-weight:600; margin-bottom:6px; }
+  .diff-card p { font-size:13px; color:#8A6E64; line-height:1.6; }
+
+  .info-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:16px; max-width:900px; margin:120px auto 0; }
+  .hours-card { border:1px solid #F0D9CF; border-radius:16px; padding:22px; background:#FFF8F5; }
+  .hours-title { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .hours-title h4 { font-size:15px; font-weight:600; }
+  .hours-row { display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px solid #F0D9CF; color:#4A3B36; }
+  .hours-row span:last-child { color:#8A6E64; }
+  .hours-row.last { border-bottom:none; }
+  .map-card { border:1px solid #F0D9CF; border-radius:16px; overflow:hidden; min-height:180px; }
+
+  .shop-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px; }
+  .product-card { border:1px solid #F0D9CF; border-radius:14px; padding:16px; text-align:left; }
+  .product-card img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; background:#FBEAE3; margin-bottom:10px; }
+  .product-card h3 { font-size:15px; font-weight:500; margin-bottom:4px; }
+  .product-card .price { color:#B8860B; font-weight:600; margin-bottom:4px; }
+  .product-card .stock { font-size:12px; color:#8A6E64; margin-bottom:10px; }
+  .product-card .btn { width:100%; padding:10px; font-size:13px; }
+
+  footer { text-align:center; padding:40px 24px; border-top:1px solid #F0D9CF; }
+  footer .signature { font-size:30px; display:block; margin-bottom:8px; }
+  footer p { color:#8A6E64; font-size:13px; }
+
+  /* Modal de agendamento / compra */
+  .modal-overlay {
+    display:none; position:fixed; inset:0; background:rgba(74,59,54,0.45);
+    z-index:200; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-box {
+    background:#fff; border-radius:18px; padding:28px; max-width:420px; width:100%;
+    max-height:88vh; overflow-y:auto;
+  }
+  .modal-box h3 { font-size:18px; margin-bottom:4px; }
+  .modal-box .modal-sub { font-size:13px; color:#8A6E64; margin-bottom:18px; }
+  .modal-box label { display:block; font-size:12px; color:#8A6E64; margin:14px 0 6px; }
+  .modal-box input, .modal-box select {
+    width:100%; padding:10px 12px; border:1px solid #F0D9CF; border-radius:10px;
+    font-family:'Poppins', sans-serif; font-size:14px;
+  }
+  .slots-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .slot-btn {
+    border:1px solid #F0D9CF; background:#fff; border-radius:10px; padding:8px 12px;
+    font-size:13px; cursor:pointer; color:#4A3B36;
+  }
+  .slot-btn:hover { background:#FBEAE3; }
+  .slot-btn.selected { background:#E8967A; border-color:#E8967A; color:#fff; }
+
+  /* Horário já ocupado por outro agendamento: aparece cinza, riscado e sem clique */
+  .slot-btn.occupied {
+    background:#F3ECE9;
+    border-color:#EDE2DC;
+    color:#B8A89F;
+    cursor:not-allowed;
+    text-decoration:line-through;
+  }
+  .slot-btn.occupied:hover { background:#F3ECE9; }
+
+  .modal-actions { display:flex; gap:10px; margin-top:22px; }
+  .modal-actions .btn { flex:1; }
+  .modal-close {
+    position:absolute; top:18px; right:20px; background:none; border:none;
+    font-size:20px; cursor:pointer; color:#8A6E64;
+  }
+  .modal-box { position:relative; }
+  .modal-msg { font-size:13px; margin-top:10px; }
+  .modal-msg.ok { color:#5C7A5C; }
+  .modal-msg.err { color:#C0554A; }
+  .empty-note { font-size:13px; color:#8A6E64; }
+
+  /* Escolha de quando pagar (agora / depois do atendimento) */
+  .payment-options { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .payment-option {
+    display:flex; align-items:flex-start; gap:10px; border:1px solid #F0D9CF; border-radius:12px;
+    padding:12px; cursor:pointer; font-size:13px; color:#4A3B36;
+  }
+  .payment-option:has(input:checked) { border-color:#E8967A; background:#FFF8F5; }
+  .payment-option input { margin-top:3px; accent-color:#E8967A; }
+  .payment-option span { line-height:1.5; }
+  .payment-option span strong { font-size:13px; }
+  .payment-summary { font-size:12px; color:#B8860B; font-weight:500; margin-top:10px; }
+
+  /* QR Code Pix na confirmação de pagamento */
+  .pix-qr-img {
+    width:170px; height:170px; object-fit:contain; border:1px solid #F0D9CF;
+    border-radius:14px; display:block; margin:14px auto; background:#FBEAE3;
+  }
+  .pix-copy-btn {
+    background:#fff; border:1px solid #E8967A; color:#E8967A; padding:6px 14px;
+    border-radius:16px; font-size:12px; cursor:pointer; margin-top:8px; display:block;
+  }
+
+  /* Botão de catálogo (abre a tela de escolha) */
+  .btn-catalogo {
+    background:#fff; border:1px solid #E8967A; color:#E8967A; padding:10px 22px;
+    border-radius:30px; font-size:13px; font-weight:500; cursor:pointer;
+  }
+  .btn-catalogo:hover { background:#FBEAE3; }
+
+  /* Páginas próprias de Serviços e Produtos */
+  .page-overlay {
+    display:none; position:fixed; inset:0; background:#fff; z-index:150; overflow-y:auto;
+  }
+  .page-overlay.open { display:block; }
+  .page-topbar {
+    display:flex; align-items:center; gap:14px; padding:16px 24px;
+    border-bottom:1px solid #F0D9CF; position:sticky; top:0; background:#fff; z-index:2;
+  }
+  .page-back-btn {
+    background:#FBEAE3; border:1px solid #F0D9CF; border-radius:20px; padding:8px 16px;
+    font-size:13px; cursor:pointer; color:#8A6E64;
+  }
+  .page-back-btn:hover { background:#F0D9CF; }
+  .page-topbar h2 { font-size:19px; font-weight:600; }
+  .page-content { padding:32px 24px 60px; max-width:1100px; margin:0 auto; }
+  .page-content .subtitle { color:#8A6E64; margin-bottom:24px; font-size:14px; }
+
+  @media (max-width:768px) {
+    header nav { display:none; }
+    .about-grid { grid-template-columns:1fr; }
+    .carousel { height:280px; }
+    .mosaic-grid { grid-template-columns:repeat(2, 1fr); grid-template-rows:repeat(3, 140px); }
+    .tile-big { grid-column:span 2; grid-row:span 1; }
+    .tile-tall { grid-row:span 1; }
+    .services-grid { grid-template-columns:1fr; }
+    .info-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <span class="signature" style="font-size:44px;">Studio Iza Teixeira</span>
+</div>
+
+<header>
+  <div class="logo signature">Studio Iza Teixeira</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#galeria">Galeria</a>
+    <a href="javascript:void(0)" onclick="openPage('servicos')">Serviços</a>
+    <a href="javascript:void(0)" onclick="openPage('produtos')">Produtos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<div class="carousel" id="inicio">
+  <div class="carousel-track" id="carouselTrack">
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('foto-recepcao.jpg');"></div>
+      <img class="slide-img" src="foto-recepcao.jpg" alt="Ambiente da recepção">
+      <span class="slide-label">Ambiente da recepção</span>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('foto-procedimento.jpg');"></div>
+      <img class="slide-img" src="foto-procedimento.jpg" alt="Procedimento facial">
+      <span class="slide-label">Procedimento facial</span>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('foto-massagem.jpg');"></div>
+      <img class="slide-img" src="foto-massagem.jpg" alt="Massagem terapêutica">
+      <span class="slide-label">Massagem terapêutica</span>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('foto-atendimento.jpg');"></div>
+      <img class="slide-img" src="foto-atendimento.jpg" alt="Atendimento personalizado">
+      <span class="slide-label">Atendimento personalizado</span>
+    </div>
+  </div>
+  <button class="carousel-btn prev" id="prevBtn" aria-label="Foto anterior">&#10094;</button>
+  <button class="carousel-btn next" id="nextBtn" aria-label="Próxima foto">&#10095;</button>
+  <div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+<section class="hero">
+  <span class="signature">Studio Iza Teixeira</span>
+  <h1>Beleza e cuidado em cada detalhe</h1>
+  <p>Estética facial e corporal com atendimento personalizado, em um espaço pensado para o seu bem-estar.</p>
+  <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+    <button class="btn" onclick="openPage('servicos')">Ver serviços</button>
+    <button class="btn btn-outline" onclick="openPage('produtos')">Ver produtos</button>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="about-grid">
+    <img src="iza-teixeira.jpg" alt="Iza Teixeira, proprietária do studio">
+    <div>
+      <span class="signature" style="font-size:26px; display:block; margin-bottom:6px;">Sobre a Iza</span>
+      <h2 style="margin-bottom:10px;">Iza Teixeira</h2>
+      <p style="font-size:14px; color:#8A6E64; line-height:1.7; margin-bottom:10px;">
+        Esteticista com anos de experiência dedicados ao cuidado da pele e do corpo, a Iza fundou o studio com o objetivo de oferecer um atendimento acolhedor, técnico e personalizado para cada cliente.
+      </p>
+      <p style="font-size:14px; color:#8A6E64; line-height:1.7;">
+        Formada em estética avançada, é especialista em tratamentos faciais, corporais e protocolos de bem-estar, sempre buscando atualização constante para trazer o que há de mais eficaz e seguro.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <h2>Conheça o espaço</h2>
+  <p class="subtitle">Fotos do ambiente e dos resultados dos atendimentos</p>
+  <div class="mosaic-grid">
+    <div class="tile tile-big" style="background-image:url('foto1.jpg');"><span class="tile-label">Ambiente do studio</span></div>
+    <div class="tile" style="background-image:url('foto2.jpg');"><span class="tile-label">Procedimento</span></div>
+    <div class="tile tile-tall" style="background-image:url('foto4.jpg');"><span class="tile-label">Recepção</span></div>
+    <div class="tile" style="background-image:url('foto3.jpg');"><span class="tile-label">Produtos</span></div>
+    <div class="tile" style="background-image:url('foto5.jpg');"><span class="tile-label">Resultado</span></div>
+  </div>
+</section>
+
+<section id="localizacao">
+  <h2 style="text-align:center;">Por que escolher o Studio Iza Teixeira</h2>
+  <div class="diff-grid" style="margin-top:24px;">
+    <div class="diff-card">
+      <div class="diff-icon">🤍</div>
+      <h4>Atendimento personalizado</h4>
+      <p>Cada cliente é tratada de forma única, com atenção aos seus objetivos e necessidades.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">✨</div>
+      <h4>Produtos premium</h4>
+      <p>Utilizamos produtos de alta qualidade, seguros e eficazes em todos os procedimentos.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">🌿</div>
+      <h4>Ambiente aconchegante</h4>
+      <p>Um espaço pensado para o seu bem-estar, do início ao fim do atendimento.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">🎓</div>
+      <h4>Profissional experiente</h4>
+      <p>Formação em estética avançada e atualização constante para os melhores resultados.</p>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="hours-card">
+      <div class="hours-title"><span>🕐</span><h4>Horário de funcionamento</h4></div>
+      <div class="hours-row"><span>Segunda a sexta</span><span>9h — 19h</span></div>
+      <div class="hours-row"><span>Sábado</span><span>9h — 14h</span></div>
+      <div class="hours-row last"><span>Domingo</span><span>Fechado</span></div>
+    </div>
+    <div class="map-card">
+      <iframe src="https://www.google.com/maps/embed?pb=SEU_CODIGO_DE_INCORPORACAO_AQUI"
+        width="100%" height="100%" style="border:0; min-height:180px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <span class="signature">Studio Iza Teixeira</span>
+  <p>Rua Exemplo, 123 · (99) 99999-9999 · @studioizateixeira</p>
+</footer>
+
+<!-- ===================== PÁGINA: SERVIÇOS ===================== -->
+<div class="page-overlay" id="pageServicos">
+  <div class="page-topbar">
+    <button class="page-back-btn" onclick="closePage('servicos')">← Voltar</button>
+    <h2>Nossos serviços</h2>
+  </div>
+  <div class="page-content">
+    <p class="subtitle">Escolha o serviço e agende no horário disponível</p>
+    <div class="services-grid" id="servicesGridPage">
+      <p class="empty-note">Carregando serviços...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PÁGINA: PRODUTOS ===================== -->
+<div class="page-overlay" id="pageProdutos">
+  <div class="page-topbar">
+    <button class="page-back-btn" onclick="closePage('produtos')">← Voltar</button>
+    <h2>Loja de produtos</h2>
+  </div>
+  <div class="page-content">
+    <p class="subtitle">Produtos usados e recomendados pelo studio</p>
+    <div class="shop-grid" id="shopGridPage">
+      <p class="empty-note">Carregando produtos...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: AGENDAMENTO ===================== -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBookingModal()">✕</button>
+    <h3 id="bookingServiceName">Agendar serviço</h3>
+    <p class="modal-sub" id="bookingServiceMeta"></p>
+
+    <label for="bookingDate">Escolha o dia</label>
+    <input type="date" id="bookingDate" onchange="loadSlotsForSelectedDate()">
+
+    <label>Horários disponíveis</label>
+    <div class="slots-grid" id="slotsGrid"><p class="empty-note">Selecione um dia.</p></div>
+
+    <label for="bookingName">Seu nome</label>
+    <input type="text" id="bookingName" placeholder="Nome completo" oninput="onlyLetters(this)">
+
+    <label for="bookingPhone">WhatsApp</label>
+    <input type="text" id="bookingPhone" placeholder="(99) 99999-9999" oninput="formatPhone(this)" inputmode="numeric">
+
+    <label>Como você prefere pagar?</label>
+    <div class="payment-options" id="paymentOptions">
+      <label class="payment-option">
+        <input type="radio" name="paymentTiming" value="agora" checked onchange="updatePaymentSummary()">
+        <span><strong>Pagar sinal agora</strong><br>Sinal de <span id="depositPercentLabel">30</span>% agora, o restante depois do atendimento</span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="paymentTiming" value="depois" onchange="updatePaymentSummary()">
+        <span><strong>Pagar tudo depois</strong><br>Sem pagar nada agora, o valor todo é pago quando o atendimento terminar</span>
+      </label>
+    </div>
+    <p class="payment-summary" id="paymentSummary"></p>
+
+    <div class="modal-actions">
+      <button class="btn" style="width:100%" onclick="submitBooking()">Confirmar pedido de agendamento</button>
+    </div>
+    <div class="modal-msg" id="bookingMsg"></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: COMPRA DE PRODUTO ===================== -->
+<div class="modal-overlay" id="shopModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeShopModal()">✕</button>
+    <h3 id="shopProductName">Comprar produto</h3>
+    <p class="modal-sub" id="shopProductMeta"></p>
+
+    <label for="shopQty">Quantidade</label>
+    <input type="number" id="shopQty" value="1" min="1">
+
+    <label for="shopName">Seu nome</label>
+    <input type="text" id="shopName" placeholder="Nome completo" oninput="onlyLetters(this)">
+
+    <label for="shopPhone">WhatsApp</label>
+    <input type="text" id="shopPhone" placeholder="(99) 99999-9999" oninput="formatPhone(this)" inputmode="numeric">
+
+    <div class="modal-actions">
+      <button class="btn" style="width:100%" onclick="submitOrder()">Fazer pedido</button>
+    </div>
+    <div class="modal-msg" id="shopMsg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+  // ------- Tela de abertura -------
+  window.addEventListener('load', function() {
+    var splash = document.getElementById('splash');
+    setTimeout(function() {
+      splash.style.opacity = '0';
+      setTimeout(function() { splash.style.display = 'none'; }, 500);
+    }, 1200);
+  });
+
+  // ------- Carrossel -------
+  const track = document.getElementById('carouselTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+  const slides = track.children;
+  const total = slides.length;
+  let current = 0;
+  let timer;
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('span');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+  const dots = dotsContainer.children;
+  function goTo(i) {
+    current = (i + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    for (let d of dots) d.classList.remove('active');
+    dots[current].classList.add('active');
+  }
+  function start() { timer = setInterval(() => goTo(current + 1), 4000); }
+  function stop() { clearInterval(timer); }
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  const carousel = document.querySelector('.carousel');
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+  start();
+
+  // ==================================================================
+  // PÁGINAS PRÓPRIAS: Serviços e Produtos
+  // ==================================================================
+  function openPage(tipo) {
+    document.getElementById('pageServicos').classList.remove('open');
+    document.getElementById('pageProdutos').classList.remove('open');
+    document.getElementById('page' + (tipo === 'servicos' ? 'Servicos' : 'Produtos')).classList.add('open');
+    document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
+  }
+  function closePage(tipo) {
+    document.getElementById('page' + (tipo === 'servicos' ? 'Servicos' : 'Produtos')).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ==================================================================
+  // SUPABASE: SERVIÇOS + AGENDAMENTO
+  // ==================================================================
+  let services = [];
+  let selectedService = null;
+  let selectedSlot = null;
+  const brl = (n) => 'R$ ' + Number(n || 0).toFixed(2).replace('.', ',');
+
+  async function loadServices() {
+    const targets = [document.getElementById('servicesGrid'), document.getElementById('servicesGridPage')].filter(Boolean);
+    const { data, error } = await supabaseClient
+      .from('services')
+      .select('*')
+      .eq('active', true)
+      .order('price', { ascending: true });
+
+    if (error || !data || data.length === 0) {
+      targets.forEach(t => t.innerHTML = '<p class="empty-note">Nenhum serviço cadastrado no momento.</p>');
+      return;
+    }
+    services = data;
+    const html = data.map(s => `
+      <div class="service-card">
+        <div class="service-icon">${s.icon || '✨'}</div>
+        <h4>${s.name}</h4>
+        <p class="duration">Aprox. ${s.duration_minutes} min</p>
+        <div class="service-footer">
+          <span class="service-price">R$ ${Number(s.price).toFixed(2).replace('.', ',')}</span>
+          <button class="btn-agendar" onclick="openBookingModal('${s.id}')">Agendar</button>
+        </div>
+      </div>
+    `).join('');
+    targets.forEach(t => t.innerHTML = html);
+  }
+
+  function openBookingModal(serviceId) {
+    selectedService = services.find(s => s.id === serviceId);
+    if (!selectedService) return;
+    selectedSlot = null;
+    document.getElementById('bookingServiceName').textContent = selectedService.name;
+    document.getElementById('bookingServiceMeta').textContent =
+      `Aprox. ${selectedService.duration_minutes} min · R$ ${Number(selectedService.price).toFixed(2).replace('.', ',')}`;
+    document.getElementById('bookingDate').value = '';
+    document.getElementById('bookingDate').min = new Date().toISOString().split('T')[0];
+    document.getElementById('slotsGrid').innerHTML = '<p class="empty-note">Selecione um dia.</p>';
+    document.getElementById('bookingName').value = '';
+    document.getElementById('bookingPhone').value = '';
+    document.getElementById('bookingMsg').textContent = '';
+    document.querySelector('input[name="paymentTiming"][value="agora"]').checked = true;
+    document.getElementById('depositPercentLabel').textContent = STUDIO_DEPOSIT_PERCENT;
+    updatePaymentSummary();
+    document.getElementById('bookingModal').classList.add('open');
+  }
+  function closeBookingModal() {
+    document.getElementById('bookingModal').classList.remove('open');
+  }
+
+  function updatePaymentSummary() {
+    if (!selectedService) return;
+    const timing = document.querySelector('input[name="paymentTiming"]:checked').value;
+    const summary = document.getElementById('paymentSummary');
+    const price = Number(selectedService.price);
+    if (timing === 'agora') {
+      const now = Math.round(price * STUDIO_DEPOSIT_PERCENT) / 100;
+      const later = Math.round((price - now) * 100) / 100;
+      summary.textContent = `Você paga ${brl(now)} agora e ${brl(later)} depois do atendimento.`;
+    } else {
+      summary.textContent = `Você paga ${brl(price)} depois do atendimento, direto com a Iza.`;
+    }
+  }
+
+  function timeToMinutes(t) {
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
+  }
+  function minutesToTime(mins) {
+    const h = Math.floor(mins / 60).toString().padStart(2, '0');
+    const m = (mins % 60).toString().padStart(2, '0');
+    return `${h}:${m}`;
+  }
+
+  // ------------------------------------------------------------------
+  // Filtro do campo "nome": remove qualquer caractere que não seja letra
+  // (aceita acentos) ou espaço, então não dá pra digitar número ali.
+  // ------------------------------------------------------------------
+  function onlyLetters(input) {
+    const start = input.selectionStart;
+    const before = input.value;
+    input.value = input.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s]/g, '');
+    const diff = before.length - input.value.length;
+    const pos = Math.max(0, start - diff);
+    input.setSelectionRange(pos, pos);
+  }
+
+  // ------------------------------------------------------------------
+  // Máscara do campo "WhatsApp": aceita só números e formata automaticamente
+  // como (DD) NNNNN-NNNN (celular) ou (DD) NNNN-NNNN (fixo), com o DDD
+  // sempre entre parênteses.
+  // ------------------------------------------------------------------
+  function formatPhone(input) {
+    const digits = input.value.replace(/\D/g, '').slice(0, 11);
+    let formatted = '';
+    if (digits.length > 0) {
+      formatted = '(' + digits.slice(0, 2);
+      if (digits.length >= 2) formatted += ') ';
+      if (digits.length > 2) {
+        if (digits.length <= 10) {
+          // fixo: DD NNNN-NNNN
+          const rest = digits.slice(2);
+          formatted += rest.length > 4 ? rest.slice(0, rest.length - 4) + '-' + rest.slice(-4) : rest;
+        } else {
+          // celular: DD NNNNN-NNNN
+          formatted += digits.slice(2, 7) + '-' + digits.slice(7);
+        }
+      }
+    }
+    input.value = formatted;
+  }
+
+  // ------------------------------------------------------------------
+  // Monta a lista de horários do dia. Diferente da versão anterior,
+  // agora TODOS os horários dentro do expediente são exibidos: os que
+  // já têm agendamento no mesmo intervalo aparecem em cinza, riscados
+  // e desabilitados (classe "occupied"), em vez de somem da lista.
+  // Só o horário que já passou (se for hoje) continua sendo omitido,
+  // porque não faz sentido oferecer um horário no passado.
+  // ------------------------------------------------------------------
+  async function loadSlotsForSelectedDate() {
+    const dateStr = document.getElementById('bookingDate').value;
+    const slotsGrid = document.getElementById('slotsGrid');
+    selectedSlot = null;
+    if (!dateStr || !selectedService) return;
+    slotsGrid.innerHTML = '<p class="empty-note">Carregando horários...</p>';
+
+    const weekday = new Date(dateStr + 'T00:00:00').getDay();
+
+    const { data: hoursRows } = await supabaseClient
+      .from('business_hours').select('*').eq('weekday', weekday).single();
+
+    if (!hoursRows || hoursRows.is_closed) {
+      slotsGrid.innerHTML = '<p class="empty-note">Fechado nesse dia.</p>';
+      return;
+    }
+
+    const { data: busy } = await supabaseClient.rpc('get_busy_slots', { p_date: dateStr });
+    const busySlots = busy || [];
+
+    const duration = selectedService.duration_minutes;
+    const openMin = timeToMinutes(hoursRows.open_time);
+    const closeMin = timeToMinutes(hoursRows.close_time);
+    const step = 30;
+
+    const today = new Date().toISOString().split('T')[0];
+    const nowMin = timeToMinutes(new Date().toTimeString().slice(0,5));
+
+    const options = [];
+    for (let start = openMin; start + duration <= closeMin; start += step) {
+      if (dateStr === today && start <= nowMin) continue; // horário que já passou some da lista
+      const end = start + duration;
+      // Marca como ocupado somente o horário cujo início é exatamente igual
+      // ao início de um agendamento já existente (não os vizinhos que apenas
+      // se sobrepõem por causa da duração do serviço).
+      const occupied = busySlots.some(b => timeToMinutes(b.start_time) === start);
+      options.push({ start: minutesToTime(start), end: minutesToTime(end), occupied });
+    }
+
+    if (options.length === 0) {
+      slotsGrid.innerHTML = '<p class="empty-note">Sem horários disponíveis nesse dia.</p>';
+      return;
+    }
+
+    slotsGrid.innerHTML = options.map(o => `
+      <button type="button" class="slot-btn ${o.occupied ? 'occupied' : ''}" data-start="${o.start}" data-end="${o.end}"
+        ${o.occupied ? 'disabled' : `onclick="selectSlot(this, '${o.start}', '${o.end}')"`}>${o.start}</button>
+    `).join('');
+  }
+
+  function selectSlot(btn, start, end) {
+    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSlot = { start, end };
+  }
+
+  async function submitBooking() {
+    const msg = document.getElementById('bookingMsg');
+    const name = document.getElementById('bookingName').value.trim();
+    const phone = document.getElementById('bookingPhone').value.trim();
+    const dateStr = document.getElementById('bookingDate').value;
+    const timing = document.querySelector('input[name="paymentTiming"]:checked').value;
+
+    if (!selectedService || !dateStr || !selectedSlot || !name || !phone) {
+      msg.textContent = 'Preencha o dia, o horário, o nome e o WhatsApp.';
+      msg.className = 'modal-msg err';
+      return;
+    }
+
+    const price = Number(selectedService.price);
+    const amountNow = timing === 'agora' ? Math.round(price * STUDIO_DEPOSIT_PERCENT) / 100 : 0;
+    const amountLater = Math.round((price - amountNow) * 100) / 100;
+
+    const { error } = await supabaseClient.from('appointments').insert({
+      service_id: selectedService.id,
+      client_name: name,
+      client_phone: phone,
+      appointment_date: dateStr,
+      start_time: selectedSlot.start,
+      end_time: selectedSlot.end,
+      status: 'pendente',
+      payment_timing: timing,
+      deposit_percent: timing === 'agora' ? STUDIO_DEPOSIT_PERCENT : null,
+      amount_due_now: amountNow,
+      amount_due_later: amountLater
+    });
+
+    if (error) {
+      // Se o banco tiver a constraint de exclusão sugerida (recomendado),
+      // um conflito de horário chega aqui como erro. Damos uma mensagem
+      // específica nesse caso, e recarregamos os horários para o cinza
+      // aparecer imediatamente.
+      if (error.code === '23P01' || error.code === '23505') {
+        msg.textContent = 'Esse horário acabou de ser reservado por outra pessoa. Escolha outro horário.';
+        msg.className = 'modal-msg err';
+        loadSlotsForSelectedDate();
+        return;
+      }
+      msg.textContent = 'Não foi possível enviar seu pedido. Tente novamente.';
+      msg.className = 'modal-msg err';
+      return;
+    }
+
+    if (timing === 'agora') {
+      msg.innerHTML = `
+        Pedido enviado! Para confirmar seu horário, pague o sinal de <strong>${brl(amountNow)}</strong> via Pix agora:
+        <img class="pix-qr-img" src="${STUDIO_PIX_QR_IMAGE}" alt="QR Code Pix de ${STUDIO_PIX_NAME}">
+        Chave: <strong>${STUDIO_PIX_KEY}</strong> (${STUDIO_PIX_NAME})
+        <button type="button" class="pix-copy-btn" onclick="copyPixKey(this)">Copiar chave Pix</button>
+        Depois envie o comprovante e seu nome completo pelo WhatsApp <strong>${STUDIO_WHATSAPP_DISPLAY}</strong>.<br>
+        O restante, <strong>${brl(amountLater)}</strong>, você paga direto com a Iza quando o atendimento terminar.
+      `;
+    } else {
+      msg.innerHTML = `
+        Pedido enviado! Não precisa pagar nada agora — o valor total de <strong>${brl(price)}</strong>
+        é pago direto com a Iza, via Pix, quando o atendimento terminar. A chave, se quiser guardar:
+        Chave: <strong>${STUDIO_PIX_KEY}</strong> (${STUDIO_PIX_NAME})
+        <button type="button" class="pix-copy-btn" onclick="copyPixKey(this)">Copiar chave Pix</button>
+      `;
+    }
+    msg.className = 'modal-msg ok';
+    // O modal fica aberto para a cliente escanear o QR ou copiar a chave Pix
+    // com calma; ela fecha pelo X quando quiser.
+  }
+
+  // ==================================================================
+  // SUPABASE: LOJA
+  // ==================================================================
+  let products = [];
+  let selectedProduct = null;
+
+  async function loadProducts() {
+    const targets = [document.getElementById('shopGrid'), document.getElementById('shopGridPage')].filter(Boolean);
+    const { data, error } = await supabaseClient
+      .from('products').select('*').eq('active', true).order('name');
+
+    if (error || !data || data.length === 0) {
+      targets.forEach(t => t.innerHTML = '<p class="empty-note">Nenhum produto cadastrado no momento.</p>');
+      return;
+    }
+    products = data;
+    const html = data.map(p => `
+      <div class="product-card">
+        <img src="${p.image_url || 'produto1.jpg'}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <div class="price">R$ ${Number(p.price).toFixed(2).replace('.', ',')}</div>
+        <div class="stock">${p.stock_quantity > 0 ? p.stock_quantity + ' em estoque' : 'Sob encomenda'}</div>
+        <button class="btn btn-outline" onclick="openShopModal('${p.id}')">Comprar</button>
+      </div>
+    `).join('');
+    targets.forEach(t => t.innerHTML = html);
+  }
+
+  function openShopModal(productId) {
+    selectedProduct = products.find(p => p.id === productId);
+    if (!selectedProduct) return;
+    document.getElementById('shopProductName').textContent = selectedProduct.name;
+    document.getElementById('shopProductMeta').textContent =
+      `R$ ${Number(selectedProduct.price).toFixed(2).replace('.', ',')} cada`;
+    document.getElementById('shopQty').value = 1;
+    document.getElementById('shopName').value = '';
+    document.getElementById('shopPhone').value = '';
+    document.getElementById('shopMsg').textContent = '';
+    document.getElementById('shopModal').classList.add('open');
+  }
+  function closeShopModal() {
+    document.getElementById('shopModal').classList.remove('open');
+  }
+
+  async function submitOrder() {
+    const msg = document.getElementById('shopMsg');
+    const qty = parseInt(document.getElementById('shopQty').value, 10);
+    const name = document.getElementById('shopName').value.trim();
+    const phone = document.getElementById('shopPhone').value.trim();
+
+    if (!selectedProduct || !qty || qty < 1 || !name || !phone) {
+      msg.textContent = 'Preencha a quantidade, o nome e o WhatsApp.';
+      msg.className = 'modal-msg err';
+      return;
+    }
+
+    const { error } = await supabaseClient.from('product_sales').insert({
+      product_id: selectedProduct.id,
+      quantity: qty,
+      unit_price: selectedProduct.price,
+      client_name: name,
+      client_phone: phone,
+      status: 'pendente'
+    });
+
+    if (error) {
+      msg.textContent = 'Não foi possível enviar seu pedido. Tente novamente.';
+      msg.className = 'modal-msg err';
+      return;
+    }
+    const total = selectedProduct.price * qty;
+    msg.innerHTML = `
+      Pedido enviado! Para confirmar, pague <strong>${brl(total)}</strong> via Pix:
+      <img class="pix-qr-img" src="${STUDIO_PIX_QR_IMAGE}" alt="QR Code Pix de ${STUDIO_PIX_NAME}">
+      Chave: <strong>${STUDIO_PIX_KEY}</strong> (${STUDIO_PIX_NAME})
+      <button type="button" class="pix-copy-btn" onclick="copyPixKey(this)">Copiar chave Pix</button>
+      Depois envie o comprovante e seu nome completo pelo WhatsApp <strong>${STUDIO_WHATSAPP_DISPLAY}</strong>.
+    `;
+    msg.className = 'modal-msg ok';
+    // O modal fica aberto para a cliente escanear o QR ou copiar a chave Pix
+    // com calma; ela fecha pelo X quando quiser.
+  }
+
+  function copyPixKey(btn) {
+    navigator.clipboard.writeText(STUDIO_PIX_KEY).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copiado!';
+      setTimeout(() => (btn.textContent = original), 1500);
+    });
+  }
+
+  loadServices();
+  loadProducts();
+</script>
+
+</body>
+</html>
